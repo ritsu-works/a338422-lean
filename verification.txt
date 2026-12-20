@@ -1,0 +1,133 @@
+A338422 / Lean 4 verification record / 2026-12-20
+
+Checking the geometric formula and its assumptions
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sun Dec 20 11:28:48 UTC 2026
+lean -j2 -o A338422.olean A338422.lean
+'Square.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.A338422' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Square.A338422 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 642) : 2 * ↑(vertexCount n) = rhs n
+lean Audit.lean
+Square.A338422 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 642) : 2 * ↑(Square.vertexCount n) = Square.rhs n
+'Square.A338422' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.vertices_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Square.A338422 [propext, Classical.choice, Quot.sound]
+PASS Square.algorithm [propext, Classical.choice, Quot.sound]
+PASS Square.formula [propext, Classical.choice, Quot.sound]
+PASS Square.vertices_finite [propext, Classical.choice, Quot.sound]
+All checks passed.
+Sun Dec 20 11:28:54 UTC 2026
+
+Build inventory, extracted from this run. Compiled objects are excluded from the source distribution.
+Rays                84 lines         151728 compiled bytes
+Basics             805 lines        3440704 compiled bytes
+Hits               823 lines        7273728 compiled bytes
+Core                13 lines          14384 compiled bytes
+Classify          1288 lines        7748200 compiled bytes
+Counts             932 lines       35997672 compiled bytes
+Numbers             42 lines         106408 compiled bytes
+Union              159 lines         362424 compiled bytes
+Arc                114 lines         395592 compiled bytes
+Fibres              86 lines         201968 compiled bytes
+Vertices            63 lines         152760 compiled bytes
+Assembly            60 lines         190376 compiled bytes
+Slice0              37 lines          48352 compiled bytes
+Slice1              37 lines          48488 compiled bytes
+Slice2              37 lines          48488 compiled bytes
+Slice3              36 lines          46760 compiled bytes
+Slice4              36 lines          46896 compiled bytes
+Tables             159 lines         111696 compiled bytes
+A338422             35 lines          65752 compiled bytes
+
+The geometric source, case analysis and arithmetic declarations were compiled with Lean 4.33.1.
+The 128 blocks of five cases use decide +kernel. No b-file is involved.
+
+Arithmetic checks (successful builds, UTC)
+Sun Dec 20 11:22:20 UTC 2026
+lean -j2 -o Numbers.olean Numbers.lean
+
+real	0m9.686s
+user	0m4.275s
+sys	0m2.155s
+Sun Dec 20 11:22:29 UTC 2026
+Sun Dec 20 11:22:30 UTC 2026
+lean -j1 -o Slice0.olean Slice0.lean
+
+real	5m19.371s
+user	1m50.268s
+sys	1m37.661s
+Sun Dec 20 11:27:49 UTC 2026
+Slice0 passed
+Sun Dec 20 11:22:30 UTC 2026
+lean -j1 -o Slice1.olean Slice1.lean
+
+real	3m49.625s
+user	2m0.564s
+sys	0m59.802s
+Sun Dec 20 11:26:19 UTC 2026
+Slice1 passed
+Sun Dec 20 11:22:30 UTC 2026
+lean -j1 -o Slice2.olean Slice2.lean
+
+real	3m54.571s
+user	2m4.830s
+sys	1m0.810s
+Sun Dec 20 11:26:25 UTC 2026
+Slice2 passed
+Sun Dec 20 11:26:26 UTC 2026
+lean -j1 -o Slice3.olean Slice3.lean
+
+real	1m55.698s
+user	1m40.078s
+sys	0m10.889s
+Sun Dec 20 11:28:21 UTC 2026
+Slice3 passed
+Sun Dec 20 11:26:26 UTC 2026
+lean -j1 -o Slice4.olean Slice4.lean
+
+real	2m3.291s
+user	1m47.936s
+sys	0m10.977s
+Sun Dec 20 11:28:30 UTC 2026
+Slice4 passed
+Sun Dec 20 11:28:32 UTC 2026
+lean -j2 -o Tables.olean Tables.lean
+
+real	0m15.427s
+user	0m6.346s
+sys	0m3.152s
+Sun Dec 20 11:28:47 UTC 2026
+checking theorem and axioms
+Square.all_tables (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 642) :
+  2 * ↑(4 + OMA.Aux338423.sumB (Square.pos n) n 0) = Square.rhs n + 2 * ↑(OMA.Aux338423.sumB (Square.neg n) n 0)
+'Square.all_tables' depends on axioms: [propext, Quot.sound]
+Tables verified
+
+Separate C++ enumeration and comparison
+Verified every n from 3 through 720.
+Matches all 640 entries for n=3,...,642 in https://oeis.org/A338422/b338422.txt
+The b-file was used only for this comparison, not by Lean or the C++ enumerator.
+V(3) = 24
+V(4) = 21
+V(5) = 64
+V(6) = 45
+V(7) = 96
+V(8) = 37
+V(12) = 173
+V(15) = 384
+V(24) = 453
+V(32) = 1025
+V(48) = 2465
+V(75) = 8664
+V(640) = 602033
+V(641) = 618248
+V(642) = 616329
+V(720) = 763505
+
+Additional replay of the final module relative to its compiled imports
+lean --run Replay.lean A338422
+PASS A338422 (5 safe declarations)
+PASS Square.A338422 #[propext, Classical.choice, Quot.sound]

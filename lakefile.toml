@@ -1,0 +1,12 @@
+name = "squarefans"
+version = "1.0.0"
+defaultTargets = ["A338422"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "A338422"
+roots = ["Rays", "Basics", "Hits", "Core", "Classify", "Counts", "Numbers", "Union", "Arc", "Fibres", "Vertices", "Assembly", "Slice0", "Slice1", "Slice2", "Slice3", "Slice4", "Tables", "A338422"]

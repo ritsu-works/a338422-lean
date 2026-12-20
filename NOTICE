@@ -1,0 +1,29 @@
+Four equally spaced fans / A338422
+2026-12-20
+
+This repository contains an adaptation of portions of Open Math Agents
+https://github.com/lefttosolve2/open-math-agents
+distributed under the Apache License, Version 2.0. See LICENSE.
+
+Rays.lean uses the definitions from statements/oeis-a338423.lean, @flash631
+(Git blob 8bbe39ac59feeca049c0fd2f777e0b374644c865). The unproved statement
+has been removed. Original source credited to Lars Blomberg.
+
+Basics.lean, Hits.lean, Classify.lean, Counts.lean use the geometry and
+arithmetic lemmas from proofs/oeis-a338423.lean, @cdev9, PR #241934
+(Git blob b8f482b07aa2d13715865fc745a2977538a4aa32), lines 2–3830.
+Changes include separate modules and imports, increased elaboration budgets
+and omission of the original final edge-count theorem and its range checks.
+Arc.lean and Fibres.lean adapt parts of the parallel-segment, intersection,
+and injectivity arguments. Numbers.lean, Slice0–4.lean and Tables.lean
+use the block verification pattern for a different quantity.
+The vertex-count argument, incidence sets and inclusion-exclusion, along
+with the final theorem, are presented here for A338422.
+The original contributors have not reviewed or endorsed this adaptation.
+
+Statements and sequence data from The On-Line Encyclopedia of Integer
+Sequences (OEIS Foundation Inc.), A338421, A338422 and A338423 by Lars
+Blomberg, used under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+The mathematical exposition in this repository, including its translated
+and adapted statements, is supplied under CC BY-SA 4.0.
+Code is supplied under Apache-2.0. The CSV was independently computed.
